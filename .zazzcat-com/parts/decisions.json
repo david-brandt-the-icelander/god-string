@@ -32,6 +32,47 @@
           "symbol": "god-string"
         }
       ]
+    },
+    {
+      "id": "warnings-in-check",
+      "title": "Should a compiler warning fail the check step?",
+      "summary": "The headers' verification says the syntax check gives no error and no warning, but the check step fails only on errors.",
+      "status": "open",
+      "context": "src/gstring's verification record asks for no error and no warning under C++98 and C++17, with GCC and Clang. .zazzle/zizd/check/run.sh runs the same four commands with -Wall -Wextra -pedantic but without -Werror, under set -euo pipefail, so a warning is printed and the step still passes. Today the headers give no warnings, so nothing is hidden yet.",
+      "options": [
+        {
+          "title": "Add -Werror to the step",
+          "consequences": "run.sh changes; a new warning fails the pipeline, as the criteria say it should."
+        },
+        {
+          "title": "Leave the step as it is",
+          "consequences": "The verification record says warnings are checked by hand only; the pipeline document's not-checked line stays."
+        }
+      ],
+      "waitingOn": "The owner",
+      "blocks": [
+        {
+          "ref": "src/gstring#verification/syntax-check",
+          "description": "Whether its automated check enforces the criterion of no warnings."
+        }
+      ],
+      "origin": {
+        "kind": "review",
+        "by": "Coding agent",
+        "date": "2026-11-30",
+        "description": "Found while reviewing the zspace against the check step."
+      },
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": ".zazzle/zizd/check/run.sh",
+          "symbol": "set -euo pipefail"
+        },
+        {
+          "path": "src/gstring/README.md",
+          "symbol": "Checking them"
+        }
+      ]
     }
   ]
 }

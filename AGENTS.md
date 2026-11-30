@@ -30,7 +30,8 @@ decides what an area needs. Today the areas have:
 - The reader's journey through the series, a user journey in `articles/the-great-string-war`. The headers get no use
   cases, because they declare behavior and implement none of it.
 - Knowledge documents (requirements, decisions, glossary, limitations, references, verification) in the area that owns
-  them. Wanted work is a `backlog` record in the area that will own it, and a question only the owner can answer is a
+  them, and a `pipeline` document in the root for the check step in `.zazzle/zizd/`, which runs the headers' check and
+  the zspace checker. Wanted work is a `backlog` record in the area that will own it, and a question only the owner can answer is a
   `decisions` record with `status: open`; the articles' open questions for their author are in
   `.zazzcat-com/parts/articles/the-great-string-war/decisions.json`.
 - Actors are records of the root's `actor` document (`.zazzcat-com/parts/actor.json`), and other documents refer to

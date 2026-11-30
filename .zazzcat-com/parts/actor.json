@@ -20,7 +20,7 @@
     {
       "id": "reader",
       "name": "Reader",
-      "description": "Person in a role.",
+      "description": "Someone who reads *The Great String War*, on icelander.net or as the working copies here, and may follow part 1's link to the reconstructed headers.",
       "sources": [
         {
           "path": "articles/the-great-string-war/README.md",
