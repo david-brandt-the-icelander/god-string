@@ -1,0 +1,60 @@
+{
+  "kind": "pipeline",
+  "title": "god-string's check pipeline",
+  "description": "The zizd pipeline zazzle's builders run for this repository: one step, check.",
+  "sources": [
+    {
+      "path": ".zazzle/zizd/README.md",
+      "symbol": ".zazzle/zizd/: god-string's zizd pipeline"
+    },
+    {
+      "path": ".zazzle/zizd/check/Dockerfile",
+      "symbol": "FROM python:3.13.9-slim"
+    },
+    {
+      "path": ".zazzle/zizd/check/run.sh",
+      "symbol": "for cxx in g++ clang++"
+    }
+  ],
+  "entities": [
+    {
+      "id": "check",
+      "title": "The check step",
+      "summary": "One step, in a pinned Python image with Debian 13's GCC and Clang, that reads the headers as C++98 and C++17 with both compilers and then runs the zspace checker.",
+      "details": "The step is the folder `.zazzle/zizd/check/`: a `Dockerfile` (python:3.13.9-slim with g++, clang, jsonschema 4.26.0 and referencing 0.37.0) and `run.sh`, which reads the repository in place under `/zazzle/input/repos/` and leaves nothing in `/zazzle/output`. It is the check [the headers' verification](src/gstring#verification/syntax-check) describes, plus the checker AGENTS.md asks for.\n\nThe pipeline file itself (its id, repository, paths, steps and `supersede`) lives in zazzle's orchestrator, in another repository; `.zazzle/zizd/README.md` keeps the copy that goes there. Whether the orchestrator has it, and when the step last ran, cannot be seen from here.",
+      "trigger": "A change under src/, .zazzcat-com/, Meta/ or .zazzle/zizd/, by the pipeline file's paths; a change to the articles' text alone starts nothing. A newer run supersedes an older one.",
+      "checks": [
+        "src/gstring/all.hpp with -DGSTRING_SYNTAX_CHECK -Wall -Wextra -pedantic -Isrc -fsyntax-only, under g++ and clang++, each as -std=c++98 and -std=c++17. An error stops the step.",
+        "python3 Meta/Agents/Zspace/check.py .zazzcat-com/zspace.json: the zspace is well-formed and its references resolve."
+      ],
+      "notChecked": [
+        "Warnings: the compilers run without -Werror, so a warning is printed and the step still passes.",
+        "That anything links or runs: the headers define nothing.",
+        "That the zspace is true, only that it is well-formed.",
+        "The articles' text, and the links in them."
+      ],
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": ".zazzle/zizd/README.md",
+          "symbol": "The pipeline file"
+        },
+        {
+          "path": ".zazzle/zizd/check/run.sh",
+          "symbol": "for cxx in g++ clang++"
+        },
+        {
+          "path": ".zazzle/zizd/check/Dockerfile",
+          "symbol": "FROM python:3.13.9-slim"
+        }
+      ],
+      "relationships": [
+        {
+          "relation": "relates-to",
+          "ref": "src/gstring#verification/syntax-check",
+          "description": "Runs that check."
+        }
+      ]
+    }
+  ]
+}

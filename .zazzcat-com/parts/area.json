@@ -6,11 +6,11 @@
       "id": "folder",
       "title": "god-string",
       "summary": "A recreation of the god-string used in iPulse: The Great String War, a series of articles about GString, and a speculative reconstruction of GString's headers.",
-      "purpose": "The repository root holds the README a person reads first, the articles in articles/, the headers in src/, the zspace in .zazzcat-com/ that describes the repository, the skills, knowledge catalogue and checker it follows in Meta/Agents/, and the agent instructions in AGENTS.md.",
+      "purpose": "The repository root holds the README a person reads first, the articles in articles/, the headers in src/, the zspace in .zazzcat-com/ that describes the repository, the skills, knowledge rules and checker it follows in Meta/Agents/, the check step zazzle's builders run in .zazzle/zizd/, and the agent instructions in AGENTS.md.",
       "boundaries": [
-        "Nothing here is built, tested by a workflow or deployed; the only check of the code is the headers' syntax check, run by hand.",
+        "Nothing here is built or deployed. The only checks are the headers' syntax check and the zspace checker, run by hand as AGENTS.md says, and together by the check step in .zazzle/zizd/, which the root's pipeline document describes.",
         "The published articles live in the icelander.net repository; this repository keeps the working copies.",
-        "Meta/Agents/Skills and Meta/Agents/Knowledge are copies from the human-assisted-software-development repository, changed there and copied here.",
+        "Meta/Agents/Skills, Meta/Agents/Knowledge and Meta/Agents/Zspace are copies from the human-assisted-software-development repository, changed there and copied here.",
         "Licensed under the Mozilla Public License 2.0."
       ],
       "evidenceStatus": "source-verified",
@@ -21,11 +21,15 @@
         },
         {
           "path": "AGENTS.md",
-          "symbol": "Architecture diagrams and knowledge files"
+          "symbol": "The zspace: this repository's description of itself"
         },
         {
           "path": "LICENSE",
           "symbol": "Mozilla Public License Version 2.0"
+        },
+        {
+          "path": ".zazzle/zizd/README.md",
+          "symbol": ".zazzle/zizd/: god-string's zizd pipeline"
         }
       ],
       "links": [
@@ -40,6 +44,10 @@
         {
           "path": ".#component",
           "label": "The repository's parts"
+        },
+        {
+          "path": ".#pipeline",
+          "label": "The check step"
         }
       ]
     }

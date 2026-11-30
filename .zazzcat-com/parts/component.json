@@ -1,7 +1,7 @@
 {
   "kind": "component",
   "title": "god-string component diagram",
-  "description": "The repository's two parts, the article series and the reconstructed headers built from it, the skills and catalogue its zspace follows, and the repositories outside it that the series comes from and goes to. Nothing here is built or deployed.",
+  "description": "The repository's two parts, the article series and the reconstructed headers built from it, and the repositories outside it that the series comes from and goes to. The skills, knowledge rules and checker in Meta/Agents (copies from another repository) and the check step in .zazzle/zizd are tooling, not parts; the root area and its pipeline document describe them. Nothing here is built or deployed.",
   "sources": [
     {
       "path": "README.md",
@@ -41,12 +41,6 @@
       "diagram": "src/gstring#component"
     },
     {
-      "id": "agents",
-      "name": "Skills and knowledge catalogue (Meta/Agents)",
-      "responsibility": "How the zspace is written, and the checker that validates it; copied from human-assisted-software-development.",
-      "area": "Meta/Agents"
-    },
-    {
       "id": "site",
       "name": "icelander.net",
       "responsibility": "The site, in its own repository, that publishes the series from its own copies under articles/the_great_string_war/.",
@@ -71,12 +65,6 @@
       "to": "headers",
       "kind": "contains",
       "description": "The headers."
-    },
-    {
-      "from": "god-string",
-      "to": "agents",
-      "kind": "contains",
-      "description": "The skills and catalogue."
     },
     {
       "from": "headers",

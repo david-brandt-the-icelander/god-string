@@ -20,7 +20,13 @@
         {
           "type": "manual",
           "command": "echo '#include \"gstring/all.hpp\"' | g++ -x c++ -std=c++98 -DGSTRING_SYNTAX_CHECK -Wall -Wextra -pedantic -Isrc -fsyntax-only -",
-          "description": "Run from the repository root; repeat with -std=c++17, and with clang++ in place of g++. No workflow runs it: the repository has no CI."
+          "description": "Run from the repository root; repeat with -std=c++17, and with clang++ in place of g++."
+        },
+        {
+          "type": "automated",
+          "path": ".zazzle/zizd/check/run.sh",
+          "symbol": "for cxx in g++ clang++",
+          "description": "The check step of the zizd pipeline runs all four combinations. It fails on an error but not on a warning: there is no -Werror."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -32,6 +38,22 @@
         {
           "path": "src/gstring/gconfig.hpp",
           "symbol": "GSTRING_SYNTAX_CHECK"
+        },
+        {
+          "path": ".zazzle/zizd/check/run.sh",
+          "symbol": "for cxx in g++ clang++"
+        }
+      ],
+      "relationships": [
+        {
+          "relation": "relates-to",
+          "ref": ".#pipeline/check",
+          "description": "The pipeline step that runs this check."
+        },
+        {
+          "relation": "relates-to",
+          "ref": ".#decisions/warnings-in-check",
+          "description": "The step does not enforce the criterion of no warnings."
         }
       ]
     }
