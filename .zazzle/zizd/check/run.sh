@@ -1,5 +1,5 @@
 # Checks god-string as AGENTS.md says: src/gstring/all.hpp parses as C++98 and as C++17, with GCC and with Clang, and
-# the .dev files pass both validators. Reads the repository in place (it writes nothing there); leaves nothing in
+# the zspace passes the checker. Reads the repository in place (it writes nothing there); leaves nothing in
 # /zazzle/output.
 set -euo pipefail
 export HOME=/tmp PYTHONDONTWRITEBYTECODE=1
@@ -12,6 +12,5 @@ for cxx in g++ clang++; do
     echo "ok    the headers with $cxx -std=$std"
   done
 done
-python3 Meta/Agents/Skills/validate_diagrams.py
-python3 Meta/Agents/Knowledge/validate_knowledge.py
+python3 Meta/Agents/Zspace/check.py .zazzcat-com/zspace.json
 echo "god-string checked"
