@@ -21,10 +21,11 @@ collation, concatenation, borrowing, the classic optimisations, and regular expr
 
 These are the working copies. The versions in the site's format, with front matter and US spelling, are in
 [icelander.net](https://github.com/david-brandt-the-icelander/icelander.net) under `articles/the_great_string_war/`.
-The notes for them are knowledge files in [`.dev/`](.dev/): what is still for the author to decide, and what changed
-in the move, in [decisions.json](.dev/decisions.json); what every part carries in
-[requirements.json](.dev/requirements.json); what the parts rely on in [references.json](.dev/references.json); and
-what needs help outside Markdown in [limitations.json](.dev/limitations.json).
+The notes for them are knowledge documents in this repository's zspace, in
+[`.zazzcat-com/parts/articles/the-great-string-war/`](../../.zazzcat-com/parts/articles/the-great-string-war/): what is
+still for the author to decide, and what changed in the move, in `decisions.json`; what every part carries in
+`requirements.json`; what the parts rely on in `references.json`; and what needs help outside Markdown in
+`limitations.json`.
 
 Every part carries the date line *Built at OZ, 1998–2002 · Written November 2026*, and opens with a short note saying
 what in it is memory and what is not. The notes should stay when the parts are published. Parts refer to each other by
